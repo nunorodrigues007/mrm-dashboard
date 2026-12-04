@@ -101,14 +101,14 @@ code{font-family:var(--mono);font-size:.86em;background:var(--line-soft);
     <p class="eyebrow">USMRM · validação</p>
     <h1>Backtest USMRM 2007–2026</h1>
     <p class="lede">O sistema que decide a carteira todas as sextas, corrido sobre
-      237 meses de dados reais. O motor não está reimplementado: o backtest importa
+      238 meses de dados reais. O motor não está reimplementado: o backtest importa
       o <code>mrm_rules.py</code> e o <code>mrm_gauge_b.py</code> do repositório e
       chama as mesmas funções que correm em produção.</p>
     <div class="meta">
-      <span>2007-02 → 2026-10</span><span>237 meses</span>
+      <span>2007-02 → 2026-11</span><span>238 meses</span>
       <span>$100.000 compostos</span><span>retorno total</span>
       <span>corretagem $10 por abertura e $10 por fecho</span>
-      <span>actualizado a 2026-11-28</span>
+      <span>actualizado a 2026-12-04</span>
     </div>
   </header>
 
@@ -120,8 +120,8 @@ code{font-family:var(--mono);font-size:.86em;background:var(--line-soft);
       sistema anterior (v1), o Global Resilience Score; no actual (v2), o Medidor B —
       a regra de Sahm e a aceleração da delinquência bancária.</p>
     <div class="cards">
-      <div class="card"><span class="k">Valor final</span><span class="v">$345.518</span>
-        <span class="n">De $100.000 em 2007-02. O sistema anterior teria dado $367.982.</span></div>
+      <div class="card"><span class="k">Valor final</span><span class="v">$338.271</span>
+        <span class="n">De $100.000 em 2007-02. O sistema anterior teria dado $360.263.</span></div>
       <div class="card"><span class="k">Quebra máxima</span><span class="v">−16,4%</span>
         <span class="n">Contra −23,9% do sistema anterior e −50,8% do SPY. Em 2022-09.</span></div>
       <div class="card"><span class="k">2008</span><span class="v">+1,4%</span>
@@ -134,10 +134,10 @@ code{font-family:var(--mono);font-size:.86em;background:var(--line-soft);
         <thead><tr><th>Estratégia</th><th>CAGR</th><th>Vol</th><th>Sharpe</th>
           <th>Sortino</th><th>Quebra máx.</th><th>Mês</th><th>Final</th></tr></thead>
         <tbody>
-          <tr class="focus"><td>v2 — sistema actual</td><td class="num">6,51%</td><td class="num">7,44%</td><td class="num">0,674</td><td class="num">1,016</td><td class="num neg">−16,4%</td><td class="num">2022-09</td><td class="num">345.518</td></tr>
-          <tr class="prev"><td>v1 — sistema anterior</td><td class="num">6,85%</td><td class="num">8,15%</td><td class="num">0,662</td><td class="num">0,977</td><td class="num neg">−23,9%</td><td class="num">2009-02</td><td class="num">367.982</td></tr>
-          <tr><td>SPY buy &amp; hold</td><td class="num">10,93%</td><td class="num">15,39%</td><td class="num">0,651</td><td class="num">0,973</td><td class="num neg">−50,8%</td><td class="num">2009-02</td><td class="num">769.132</td></tr>
-          <tr><td>60/40 SPY-IEF, anual</td><td class="num">8,26%</td><td class="num">9,35%</td><td class="num">0,729</td><td class="num">1,098</td><td class="num neg">−27,3%</td><td class="num">2009-02</td><td class="num">476.525</td></tr>
+          <tr class="focus"><td>v2 — sistema actual</td><td class="num">6,37%</td><td class="num">7,45%</td><td class="num">0,654</td><td class="num">0,984</td><td class="num neg">−16,4%</td><td class="num">2022-09</td><td class="num">338.271</td></tr>
+          <tr class="prev"><td>v1 — sistema anterior</td><td class="num">6,71%</td><td class="num">8,16%</td><td class="num">0,644</td><td class="num">0,949</td><td class="num neg">−23,9%</td><td class="num">2009-02</td><td class="num">360.263</td></tr>
+          <tr><td>SPY buy &amp; hold</td><td class="num">10,71%</td><td class="num">15,39%</td><td class="num">0,638</td><td class="num">0,952</td><td class="num neg">−50,8%</td><td class="num">2009-02</td><td class="num">745.927</td></tr>
+          <tr><td>60/40 SPY-IEF, anual</td><td class="num">8,13%</td><td class="num">9,35%</td><td class="num">0,715</td><td class="num">1,076</td><td class="num neg">−27,3%</td><td class="num">2009-02</td><td class="num">467.874</td></tr>
         </tbody>
       </table>
     </div>
@@ -145,13 +145,13 @@ code{font-family:var(--mono);font-size:.86em;background:var(--line-soft);
       <div class="card"><span class="k">Quebra poupada</span><span class="v">7,5 pp</span>
         <span class="n">Na pior perda acumulada, v2 face ao v1</span></div>
       <div class="card"><span class="k">Medidor B ligado</span><span class="v">48</span>
-        <span class="n">meses em 237, em 3 episódio(s)</span></div>
+        <span class="n">meses em 238, em 3 episódio(s)</span></div>
       <div class="card"><span class="k">Corretagem total</span><span class="v">$540</span>
-        <span class="n">0,54% do capital inicial em 19,7 anos</span></div>
+        <span class="n">0,54% do capital inicial em 19,8 anos</span></div>
     </div>
     <div class="note">
-      <p>Contra o 60/40 estático: CAGR 6,51% contra 8,26%, Sharpe
-        0,674 contra 0,729, quebra máxima −16,4% (2022-09)
+      <p>Contra o 60/40 estático: CAGR 6,37% contra 8,13%, Sharpe
+        0,654 contra 0,715, quebra máxima −16,4% (2022-09)
         contra −27,3% (2009-02).</p>
     </div>
   </section>
@@ -160,47 +160,47 @@ code{font-family:var(--mono);font-size:.86em;background:var(--line-soft);
     <p class="eyebrow">Regime</p>
     <h2>Quando o Critical dispara</h2>
     <p>No sistema anterior o Critical era decidido pelo composto dos cinco pilares:
-      <strong>0 meses em 262</strong> com o composto no limiar.
+      <strong>0 meses em 263</strong> com o composto no limiar.
       No sistema actual decide-o o Medidor B, à parte do composto, com a regra de Sahm,
       a aceleração da delinquência bancária e o 10Y a três meses.</p>
     <figure>
       <svg viewBox="0 0 960 118" width="100%" style="max-width:100%;height:auto"
-           role="img" aria-label="Linha temporal dos regimes de 2007-02 a 2026-10: 3 episódio(s) Critical.">
+           role="img" aria-label="Linha temporal dos regimes de 2007-02 a 2026-11: 3 episódio(s) Critical.">
         <rect x="0" y="34" width="960" height="30" fill="var(--line-soft)"/>
         <g>
-          <rect x="52.7" y="34" width="24.3" height="30" fill="var(--v2)" opacity=".45"/>
-          <rect x="77.0" y="34" width="24.3" height="30" fill="var(--v2)"/>
-          <rect x="101.3" y="34" width="24.3" height="30" fill="var(--v2)" opacity=".45"/>
-          <rect x="125.6" y="34" width="12.2" height="30" fill="var(--v2)"/>
-          <rect x="137.7" y="34" width="20.3" height="30" fill="var(--v2)" opacity=".45"/>
-          <rect x="158.0" y="34" width="24.3" height="30" fill="var(--v2)"/>
-          <rect x="182.3" y="34" width="4.1" height="30" fill="var(--v2)" opacity=".45"/>
-          <rect x="644.1" y="34" width="4.1" height="30" fill="var(--v2)" opacity=".45"/>
-          <rect x="648.1" y="34" width="4.1" height="30" fill="var(--v2)"/>
-          <rect x="652.2" y="34" width="40.5" height="30" fill="var(--v2)" opacity=".45"/>
-          <rect x="850.6" y="34" width="4.1" height="30" fill="var(--v2)" opacity=".45"/>
-          <rect x="854.7" y="34" width="8.1" height="30" fill="var(--v2)"/>
+          <rect x="52.4" y="34" width="24.2" height="30" fill="var(--v2)" opacity=".45"/>
+          <rect x="76.6" y="34" width="24.2" height="30" fill="var(--v2)"/>
+          <rect x="100.8" y="34" width="24.2" height="30" fill="var(--v2)" opacity=".45"/>
+          <rect x="125.0" y="34" width="12.1" height="30" fill="var(--v2)"/>
+          <rect x="137.1" y="34" width="20.2" height="30" fill="var(--v2)" opacity=".45"/>
+          <rect x="157.3" y="34" width="24.2" height="30" fill="var(--v2)"/>
+          <rect x="181.5" y="34" width="4.0" height="30" fill="var(--v2)" opacity=".45"/>
+          <rect x="641.3" y="34" width="4.0" height="30" fill="var(--v2)" opacity=".45"/>
+          <rect x="645.4" y="34" width="4.0" height="30" fill="var(--v2)"/>
+          <rect x="649.4" y="34" width="40.3" height="30" fill="var(--v2)" opacity=".45"/>
+          <rect x="847.1" y="34" width="4.0" height="30" fill="var(--v2)" opacity=".45"/>
+          <rect x="851.1" y="34" width="8.1" height="30" fill="var(--v2)"/>
         </g>
         <g font-family="var(--mono)" font-size="10" fill="var(--fg-faint)">
           <text x="0.0" y="80">2007</text>
-          <text x="190.4" y="80">2011</text>
-          <text x="384.8" y="80">2015</text>
-          <text x="579.2" y="80">2019</text>
-          <text x="773.7" y="80">2023</text>
+          <text x="189.6" y="80">2011</text>
+          <text x="383.2" y="80">2015</text>
+          <text x="576.8" y="80">2019</text>
+          <text x="770.4" y="80">2023</text>
           <text x="935" y="80">2026</text>
         </g>
         <g font-family="var(--mono)" font-size="10" fill="var(--fg-dim)">
-          <text x="52.7" y="26">2008-03</text>
-          <text x="644.1" y="26">2020-05</text>
-          <text x="850.6" y="26">2024-08</text>
+          <text x="52.4" y="26">2008-03</text>
+          <text x="641.3" y="26">2020-05</text>
+          <text x="847.1" y="26">2024-08</text>
         </g>
         <g stroke="var(--fg-faint)" stroke-width="1" opacity=".5">
-          <line x1="52.7" y1="29" x2="52.7" y2="34"/>
-          <line x1="644.1" y1="29" x2="644.1" y2="34"/>
-          <line x1="850.6" y1="29" x2="850.6" y2="34"/>
+          <line x1="52.4" y1="29" x2="52.4" y2="34"/>
+          <line x1="641.3" y1="29" x2="641.3" y2="34"/>
+          <line x1="847.1" y1="29" x2="847.1" y2="34"/>
         </g>
         <g font-family="var(--mono)" font-size="10" fill="var(--fg-faint)">
-          <text x="0" y="108">Turbulence a cinzento · 15 mudanças de estado em 237 meses</text>
+          <text x="0" y="108">Turbulence a cinzento · 15 mudanças de estado em 238 meses</text>
         </g>
       </svg>
       <div class="legend">
@@ -239,12 +239,12 @@ code{font-family:var(--mono);font-size:.86em;background:var(--line-soft);
           <tr><td class="num">2023</td><td class="num pos">13,4%</td><td class="num pos">13,4%</td><td class="num pos">26,2%</td><td>—</td></tr>
           <tr><td class="num">2024</td><td class="num pos">11,0%</td><td class="num pos">9,3%</td><td class="num pos">24,9%</td><td>ON 3/12</td></tr>
           <tr><td class="num">2025</td><td class="num pos">11,3%</td><td class="num pos">11,3%</td><td class="num pos">17,7%</td><td>—</td></tr>
-          <tr><td class="num">2026</td><td class="num pos">7,7%</td><td class="num pos">7,7%</td><td class="num pos">11,7%</td><td>—</td></tr>
+          <tr><td class="num">2026</td><td class="num pos">5,4%</td><td class="num pos">5,4%</td><td class="num pos">8,3%</td><td>—</td></tr>
         </tbody>
       </table>
     </div>
     <div class="note">
-      <p><strong>Maior diferença a favor do v2: 2008</strong>, 1,4% contra −13,8% do v1 e −36,8% do SPY. <strong>Pior ano do v2: 2022</strong>, −12,8%, com o Medidor B desligado o ano todo (v1 −12,7%, SPY −18,2%). Fora dos episódios de stress o v1 e o v2 detêm a mesma carteira. (2026 vai até 2026-10.)</p>
+      <p><strong>Maior diferença a favor do v2: 2008</strong>, 1,4% contra −13,8% do v1 e −36,8% do SPY. <strong>Pior ano do v2: 2022</strong>, −12,8%, com o Medidor B desligado o ano todo (v1 −12,7%, SPY −18,2%). Fora dos episódios de stress o v1 e o v2 detêm a mesma carteira. (2026 vai até 2026-11.)</p>
     </div>
   </section>
 
@@ -256,10 +256,10 @@ code{font-family:var(--mono);font-size:.86em;background:var(--line-soft);
         <thead><tr><th>Modelo</th><th>Rebal.</th><th>Custo total</th><th>% capital</th>
           <th>CAGR</th><th>vs sem custos</th></tr></thead>
         <tbody>
-          <tr class="focus"><td>v2 sem custos</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">6,53%</td><td class="num">—</td></tr>
-          <tr><td>v2 · abertura e fecho</td><td class="num">54</td><td class="num">$540</td><td class="num">0,54%</td><td class="num">6,51%</td><td class="num">−0,02 pp</td></tr>
-          <tr><td>v2 · cada transacção</td><td class="num">54</td><td class="num">$3.300</td><td class="num">3,30%</td><td class="num">6,42%</td><td class="num">−0,11 pp</td></tr>
-          <tr class="prev"><td>v1 · abertura e fecho</td><td class="num">42</td><td class="num">$220</td><td class="num">0,22%</td><td class="num">6,85%</td><td class="num">−0,00 pp</td></tr>
+          <tr class="focus"><td>v2 sem custos</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">6,38%</td><td class="num">—</td></tr>
+          <tr><td>v2 · abertura e fecho</td><td class="num">54</td><td class="num">$540</td><td class="num">0,54%</td><td class="num">6,37%</td><td class="num">−0,02 pp</td></tr>
+          <tr><td>v2 · cada transacção</td><td class="num">54</td><td class="num">$3.300</td><td class="num">3,30%</td><td class="num">6,28%</td><td class="num">−0,11 pp</td></tr>
+          <tr class="prev"><td>v1 · abertura e fecho</td><td class="num">42</td><td class="num">$220</td><td class="num">0,22%</td><td class="num">6,71%</td><td class="num">−0,00 pp</td></tr>
         </tbody>
       </table>
     </div>
@@ -268,10 +268,10 @@ code{font-family:var(--mono);font-size:.86em;background:var(--line-soft);
         <thead><tr><th>Spread + deslize</th><th>v2 CAGR</th><th>v2 custo</th>
           <th>v1 CAGR</th><th>v1 custo</th><th>Preço do seguro</th></tr></thead>
         <tbody>
-          <tr><td class="num">0 bp</td><td class="num">6,42%</td><td class="num">$3.300</td><td class="num">6,77%</td><td class="num">$2.600</td><td class="num">0,35 pp</td></tr>
-          <tr><td class="num">5 bp</td><td class="num">6,37%</td><td class="num">$4.834</td><td class="num">6,76%</td><td class="num">$3.312</td><td class="num">0,38 pp</td></tr>
-          <tr><td class="num">10 bp</td><td class="num">6,33%</td><td class="num">$6.352</td><td class="num">6,74%</td><td class="num">$4.022</td><td class="num">0,41 pp</td></tr>
-          <tr><td class="num">20 bp</td><td class="num">6,24%</td><td class="num">$9.343</td><td class="num">6,71%</td><td class="num">$5.434</td><td class="num">0,47 pp</td></tr>
+          <tr><td class="num">0 bp</td><td class="num">6,28%</td><td class="num">$3.300</td><td class="num">6,63%</td><td class="num">$2.600</td><td class="num">0,35 pp</td></tr>
+          <tr><td class="num">5 bp</td><td class="num">6,23%</td><td class="num">$4.834</td><td class="num">6,61%</td><td class="num">$3.312</td><td class="num">0,38 pp</td></tr>
+          <tr><td class="num">10 bp</td><td class="num">6,19%</td><td class="num">$6.352</td><td class="num">6,60%</td><td class="num">$4.022</td><td class="num">0,41 pp</td></tr>
+          <tr><td class="num">20 bp</td><td class="num">6,10%</td><td class="num">$9.343</td><td class="num">6,57%</td><td class="num">$5.434</td><td class="num">0,47 pp</td></tr>
         </tbody>
       </table>
     </div>
@@ -286,7 +286,7 @@ code{font-family:var(--mono);font-size:.86em;background:var(--line-soft);
     <p class="eyebrow">Desvios declarados</p>
     <h2>O que esta corrida não é</h2>
     <ul>
-      <li><strong>Só meses fechados.</strong> O último mês da série é 2026-10; o mês
+      <li><strong>Só meses fechados.</strong> O último mês da série é 2026-11; o mês
         corrente entra na corrida do mês seguinte.</li>
       <li><strong>Duas origens de dados.</strong> Até 2026-08, a reconstrução original,
         com percentis em janela expansiva e os desfasamentos de publicação reais. Depois,
@@ -329,7 +329,7 @@ code{font-family:var(--mono);font-size:.86em;background:var(--line-soft);
   </section>
 
   <div class="foot">
-    <span>Gerado a 2026-11-28 · dados até 2026-10 · Python 3.11.18 · <code>backtest/final_backtest.py</code></span>
+    <span>Gerado a 2026-12-04 · dados até 2026-11 · Python 3.11.18 · <code>backtest/final_backtest.py</code></span>
     <span>Repositório <code>nunorodrigues007/mrm-dashboard</code> · site usmrm.net</span>
     <span>Isto é o registo de um backtest, não uma recomendação de investimento.</span>
   </div>

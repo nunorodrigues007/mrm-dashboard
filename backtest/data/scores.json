@@ -7894,5 +7894,35 @@
    "solvency": 2.5,
    "debt": 5.5
   }
+ },
+ {
+  "month": "2026-11",
+  "spread": 0.19,
+  "buffett_pct": 100.0,
+  "buffett": 335.5,
+  "npl": 1.38,
+  "dsr": 11.111439,
+  "y10": 4.93,
+  "ep_real": 4.02,
+  "erp_frozen": -0.38,
+  "score_frozen": 6.97,
+  "regime_frozen": "Turbulence",
+  "pillars_frozen": {
+   "cycle": 5.5,
+   "liquidity": 9.5,
+   "premium": 10.0,
+   "solvency": 2.5,
+   "debt": 5.5
+  },
+  "erp_real": -0.91,
+  "score_real": 6.97,
+  "regime_real": "Turbulence",
+  "pillars_real": {
+   "cycle": 5.5,
+   "liquidity": 9.5,
+   "premium": 10.0,
+   "solvency": 2.5,
+   "debt": 5.5
+  }
  }
 ]
