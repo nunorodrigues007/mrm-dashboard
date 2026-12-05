@@ -1,11 +1,11 @@
 {
   "meta": {
-    "lastUpdated": "2026-11-28T03:54:23Z",
-    "generatedAt": "2026-11-28T03:54:23Z",
+    "lastUpdated": "2026-12-05T03:38:48Z",
+    "generatedAt": "2026-12-05T03:38:48Z",
     "source": "FRED API (Live)",
     "version": "3.1.0",
     "freshness": {
-      "generatedAt": "2026-11-28T03:54:23Z",
+      "generatedAt": "2026-12-05T03:38:48Z",
       "warnAfterHours": 30,
       "refuseAfterHours": 48,
       "degraded": false,
@@ -15,19 +15,19 @@
       "gaugeActive": false
     },
     "fredSeriesDates": {
-      "T10Y2Y": "2026-11-27",
+      "T10Y2Y": "2026-12-04",
       "M2SL": "2026-10-01",
       "NCBEILQ027S_FBCELLQ027S_GDP": "2026-04-01",
-      "DGS10": "2026-11-25",
-      "DRALACBN": "2026-04-01",
+      "DGS10": "2026-12-03",
+      "DRALACBN": "2026-07-01",
       "TDSP": "2026-04-01",
-      "ICSA": "2026-11-21",
-      "UNRATE": "2026-10-01",
-      "SP500": "2026-11-25"
+      "ICSA": "2026-11-28",
+      "UNRATE": "2026-11-01",
+      "SP500": "2026-12-03"
     },
     "fredSeriesStale": {},
     "gaugeNote": "Gauge A (globalResilienceScore) is a LEADING fragility measure on a 6-18 month horizon: in a downturn three of its five pillars mechanically improve, so the composite cannot signal concurrent stress. Concurrent stress detection lives in stressGauge, which is not averaged into Gauge A.",
-    "deltaBasis": "vs. 2026-11-21",
+    "deltaBasis": "vs. 2026-11-28",
     "liquidityNote": "Liquidity pillar redefined from discontinued Wilshire 5000 proxy to Buffett Indicator (Total Corp. Equities / GDP), percentile-scored against full history. See fetch_data.py comments."
   },
   "rules": {
@@ -620,12 +620,12 @@
     "triggers": {
       "sahmRealtime": {
         "series": "SAHMREALTIME",
-        "value": 0.0,
-        "asOf": "2026-10-01",
+        "value": -0.03,
+        "asOf": "2026-11-01",
         "decides": "regime",
         "threshold": 0.5,
         "fired": false,
-        "ageDays": 58,
+        "ageDays": 34,
         "stale": false,
         "ndReason": null,
         "maxAgeDays": 120,
@@ -634,11 +634,11 @@
       "delinquencyAccel": {
         "series": "DRALACBN",
         "value": -0.06,
-        "asOf": "2026-04-01",
+        "asOf": "2026-07-01",
         "decides": "regime",
         "threshold": 0.81,
         "fired": false,
-        "ageDays": 241,
+        "ageDays": 157,
         "stale": false,
         "ndReason": null,
         "maxAgeDays": 330,
@@ -646,9 +646,9 @@
       },
       "tenY3m": {
         "series": "DGS10",
-        "value": 13.0,
-        "asOf": "2026-11-25",
-        "windowStart": "2026-08-17",
+        "value": 38.0,
+        "asOf": "2026-12-03",
+        "windowStart": "2026-08-24",
         "decides": "subregime",
         "threshold": -10.0,
         "fired": false,
@@ -657,7 +657,7 @@
         "note": "3-month change in the 10Y, in basis points. Decides Flight-to-Quality against Stress-without-relief WITHIN Critical; it does not decide Critical itself."
       }
     },
-    "computedAt": "2026-11-28T03:54:22Z"
+    "computedAt": "2026-12-05T03:38:48Z"
   },
   "pillars": [
     {
@@ -667,9 +667,9 @@
       "metric": "10Y\u20132Y Yield Curve",
       "fredSeries": "T10Y2Y",
       "score": 5.5,
-      "value": "+0.25%",
+      "value": "+0.22%",
       "trend": "steepening",
-      "metricValue": 0.25,
+      "metricValue": 0.22,
       "band": {
         "lo": 0.0,
         "hi": 0.5,
@@ -678,10 +678,10 @@
         "context": "2007\u201308, 2024\u201325",
         "reading": "Post-inversion steepening \u2014 historically the phase immediately preceding recession onset, not an all-clear."
       },
-      "scoredValue": 0.25,
+      "scoredValue": 0.22,
       "nextBandEdge": 0.0,
-      "distanceToNextBand": 0.25,
-      "delta": "-0.04%",
+      "distanceToNextBand": 0.22,
+      "delta": "-0.03%",
       "deltaDirection": "flat",
       "description": "Yield curve spread between 10Y and 2Y Treasuries. Normalizing from inversion historically precedes credit stress by 6\u201318 months.",
       "status": "caution"
@@ -721,24 +721,24 @@
       "metric": "Equity Risk Premium",
       "fredSeries": "DGS10",
       "score": 10.0,
-      "value": "-0.74%",
+      "value": "-1.09%",
       "epEstimated": true,
-      "epValue": 4.11,
+      "epValue": 3.99,
       "epAsOf": "2026-08-31",
       "epAnchor": {
         "refYieldPct": 3.84,
         "refDate": "2026-08-31",
         "indexRef": 7686.14,
-        "indexNow": 7182.78,
-        "indexNowDate": "2026-11-25",
+        "indexNow": 7405.98,
+        "indexNowDate": "2026-12-03",
         "basis": "earnings held from the reference date, price marked to the latest close",
         "indexRefDate": "2026-08-31",
         "earningsPerIndexUnit": 295.15,
-        "ageDays": 89,
+        "ageDays": 96,
         "stale": false
       },
       "trend": "compressed",
-      "metricValue": -0.74,
+      "metricValue": -1.09,
       "band": {
         "lo": null,
         "hi": 0.0,
@@ -747,12 +747,12 @@
         "context": "Equities yield less than the 10-year Treasury",
         "reading": "No compensation whatsoever for holding equity risk. The bond is the higher-yielding asset."
       },
-      "scoredValue": -0.74,
+      "scoredValue": -1.09,
       "nextBandEdge": null,
       "distanceToNextBand": null,
-      "delta": "+0.19%",
+      "delta": "-0.35%",
       "deltaDirection": "flat",
-      "description": "ERP = E/P (4.11%) minus the 10Y yield (4.85%). Earnings are held from the 2026-08-31 reference (3.84% E/P) and marked to the latest S&P 500 close, so the pillar moves with both the market and the 10Y. Aggregate earnings are updated by hand each quarter.",
+      "description": "ERP = E/P (3.99%) minus the 10Y yield (5.08%). Earnings are held from the 2026-08-31 reference (3.84% E/P) and marked to the latest S&P 500 close, so the pillar moves with both the market and the 10Y. Aggregate earnings are updated by hand each quarter.",
       "status": "critical"
     },
     {
@@ -813,54 +813,49 @@
       "id": "jobless",
       "name": "Initial Jobless Claims",
       "fredSeries": "ICSA",
-      "value": 189000,
+      "value": 181000,
       "unit": "claims",
-      "displayValue": "189K",
+      "displayValue": "181K",
       "threshold": 275000,
       "thresholdDisplay": "275K",
       "status": "normal",
       "trend": "falling",
-      "delta": "-13K",
+      "delta": "-10K",
       "alert": false,
-      "description": "Weekly initial jobless claims at 189K. Red alert triggers above 275,000."
+      "description": "Weekly initial jobless claims at 181K. Red alert triggers above 275,000."
     },
     {
       "id": "erp",
       "name": "Equity Risk Premium",
       "fredSeries": "DGS10",
-      "value": -0.74,
+      "value": -1.09,
       "unit": "%",
-      "displayValue": "-0.74%",
+      "displayValue": "-1.09%",
       "threshold": 0.8,
       "thresholdDisplay": "0.80%",
       "status": "alert",
       "trend": "falling",
-      "delta": "+0.19%",
+      "delta": "-0.35%",
       "alert": true,
-      "description": "ERP at -0.74%. Red alert triggers below 0.80%."
+      "description": "ERP at -1.09%. Red alert triggers below 0.80%."
     },
     {
       "id": "unemployment",
       "name": "Unemployment Rate",
       "fredSeries": "UNRATE",
-      "value": 4.1,
+      "value": 4.0,
       "unit": "%",
-      "displayValue": "4.1%",
+      "displayValue": "4.0%",
       "threshold": 5.2,
       "thresholdDisplay": "5.2%",
       "status": "normal",
       "trend": "falling",
       "delta": "-0.1%",
       "alert": false,
-      "description": "US unemployment rate at 4.1%. BDC stagflation stress trigger activates at 5.2%."
+      "description": "US unemployment rate at 4.0%. BDC stagflation stress trigger activates at 5.2%."
     }
   ],
   "historicalScores": [
-    {
-      "date": "Dec '24",
-      "score": 6.72,
-      "month": "2024-12"
-    },
     {
       "date": "Jan '25",
       "score": 6.97,
@@ -975,8 +970,13 @@
       "date": "Nov '26",
       "score": 6.97,
       "month": "2026-11"
+    },
+    {
+      "date": "Dec '26",
+      "score": 6.97,
+      "month": "2026-12"
     }
   ],
-  "historicalScoresSpan": "Dec '24 \u2013 Nov '26",
+  "historicalScoresSpan": "Jan '25 \u2013 Dec '26",
   "historicalScoresContiguo": true
 }
