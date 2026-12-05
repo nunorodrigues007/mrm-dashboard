@@ -1,11 +1,11 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-05T00:18:56Z",
-    "generatedAt": "2026-12-05T00:18:56Z",
+    "lastUpdated": "2026-12-05T03:38:48Z",
+    "generatedAt": "2026-12-05T03:38:48Z",
     "source": "FRED API (Live)",
     "version": "3.1.0",
     "freshness": {
-      "generatedAt": "2026-12-05T00:18:56Z",
+      "generatedAt": "2026-12-05T03:38:48Z",
       "warnAfterHours": 30,
       "refuseAfterHours": 48,
       "degraded": false,
@@ -657,7 +657,7 @@
         "note": "3-month change in the 10Y, in basis points. Decides Flight-to-Quality against Stress-without-relief WITHIN Critical; it does not decide Critical itself."
       }
     },
-    "computedAt": "2026-12-05T00:18:56Z"
+    "computedAt": "2026-12-05T03:38:48Z"
   },
   "pillars": [
     {
