@@ -1,11 +1,11 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-08T05:51:19Z",
-    "generatedAt": "2026-12-08T05:51:19Z",
+    "lastUpdated": "2026-12-09T02:58:35Z",
+    "generatedAt": "2026-12-09T02:58:35Z",
     "source": "FRED API (Live)",
     "version": "3.1.0",
     "freshness": {
-      "generatedAt": "2026-12-08T05:51:19Z",
+      "generatedAt": "2026-12-09T02:58:35Z",
       "warnAfterHours": 30,
       "refuseAfterHours": 48,
       "degraded": false,
@@ -15,10 +15,10 @@
       "gaugeActive": false
     },
     "fredSeriesDates": {
-      "T10Y2Y": "2026-12-07",
+      "T10Y2Y": "2026-12-08",
       "M2SL": "2026-10-01",
       "NCBEILQ027S_FBCELLQ027S_GDP": "2026-04-01",
-      "DGS10": "2026-12-04",
+      "DGS10": "2026-12-07",
       "DRALACBN": "2026-07-01",
       "TDSP": "2026-04-01",
       "ICSA": "2026-11-28",
@@ -625,7 +625,7 @@
         "decides": "regime",
         "threshold": 0.5,
         "fired": false,
-        "ageDays": 37,
+        "ageDays": 38,
         "stale": false,
         "ndReason": null,
         "maxAgeDays": 120,
@@ -638,7 +638,7 @@
         "decides": "regime",
         "threshold": 0.81,
         "fired": false,
-        "ageDays": 160,
+        "ageDays": 161,
         "stale": false,
         "ndReason": null,
         "maxAgeDays": 330,
@@ -646,9 +646,9 @@
       },
       "tenY3m": {
         "series": "DGS10",
-        "value": 37.0,
-        "asOf": "2026-12-04",
-        "windowStart": "2026-08-25",
+        "value": 35.0,
+        "asOf": "2026-12-07",
+        "windowStart": "2026-08-26",
         "decides": "subregime",
         "threshold": -10.0,
         "fired": false,
@@ -657,7 +657,7 @@
         "note": "3-month change in the 10Y, in basis points. Decides Flight-to-Quality against Stress-without-relief WITHIN Critical; it does not decide Critical itself."
       }
     },
-    "computedAt": "2026-12-08T05:51:18Z"
+    "computedAt": "2026-12-09T02:58:34Z"
   },
   "pillars": [
     {
@@ -667,9 +667,9 @@
       "metric": "10Y\u20132Y Yield Curve",
       "fredSeries": "T10Y2Y",
       "score": 5.5,
-      "value": "+0.22%",
+      "value": "+0.18%",
       "trend": "steepening",
-      "metricValue": 0.22,
+      "metricValue": 0.18,
       "band": {
         "lo": 0.0,
         "hi": 0.5,
@@ -678,10 +678,10 @@
         "context": "2007\u201308, 2024\u201325",
         "reading": "Post-inversion steepening \u2014 historically the phase immediately preceding recession onset, not an all-clear."
       },
-      "scoredValue": 0.22,
+      "scoredValue": 0.18,
       "nextBandEdge": 0.0,
-      "distanceToNextBand": 0.22,
-      "delta": "+0.00%",
+      "distanceToNextBand": 0.18,
+      "delta": "-0.04%",
       "deltaDirection": "flat",
       "description": "Yield curve spread between 10Y and 2Y Treasuries. Normalizing from inversion historically precedes credit stress by 6\u201318 months.",
       "status": "caution"
@@ -734,7 +734,7 @@
         "basis": "earnings held from the reference date, price marked to the latest close",
         "indexRefDate": "2026-08-31",
         "earningsPerIndexUnit": 295.15,
-        "ageDays": 99,
+        "ageDays": 100,
         "stale": false
       },
       "trend": "compressed",
