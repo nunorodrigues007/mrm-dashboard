@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MRM Weekly Audit — Issue #40 — 12 December 2026</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#F2F4F7;font-family:Arial,sans-serif;font-size:14px;color:#1A1D20;}
+a{color:#388BFD;text-decoration:none;}
+.wrapper{max-width:640px;margin:32px auto;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.08);}
+.header{background:#0D1117;}
+.header-top{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;border-bottom:1px solid #21262D;}
+.logo{font-size:15px;font-weight:800;color:#E8ECF0;letter-spacing:0.08em;text-transform:uppercase;}
+.logo span{color:#388BFD;}
+.header-meta{font-family:'Courier New',monospace;font-size:9px;color:#586068;letter-spacing:0.12em;text-transform:uppercase;text-align:right;line-height:1.6;}
+.header-subject{padding:18px 28px 20px;}
+.header-subject .tag{font-family:'Courier New',monospace;font-size:9px;color:#388BFD;letter-spacing:0.16em;text-transform:uppercase;margin-bottom:6px;}
+.header-subject h1{font-size:22px;font-weight:800;color:#E8ECF0;line-height:1.2;}
+.score-band{background:#161B22;padding:20px 28px;display:flex;align-items:center;gap:24px;border-bottom:3px solid #F98C4F;}
+.score-circle{width:72px;height:72px;border-radius:50%;border:3px solid #F98C4F;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.score-num{font-family:'Courier New',monospace;font-size:26px;font-weight:700;color:#F98C4F;line-height:1;}
+.score-info .regime{font-family:'Courier New',monospace;font-size:9px;color:#F98C4F;letter-spacing:0.16em;text-transform:uppercase;margin-bottom:4px;}
+.score-info .score-label{font-size:16px;font-weight:700;color:#E8ECF0;margin-bottom:4px;}
+.score-info .score-sub{font-family:'Courier New',monospace;font-size:10px;color:#586068;}
+.content{padding:28px;}
+.section-label{font-family:'Courier New',monospace;font-size:9px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#8B949E;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid #E5E8EC;}
+.summary p{font-size:13px;color:#2D3139;line-height:1.75;margin-bottom:10px;}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:4px;}
+thead tr{background:#1A1D20;}
+thead th{padding:8px 10px;text-align:left;font-family:'Courier New',monospace;font-size:8px;letter-spacing:0.12em;text-transform:uppercase;color:#8B949E;border-bottom:2px solid #388BFD;}
+tbody tr:nth-child(odd){background:#F8F9FB;}
+td{padding:9px 10px;border-bottom:1px solid #E5E8EC;vertical-align:middle;}
+.pill{display:inline-block;padding:2px 7px;border-radius:4px;font-family:'Courier New',monospace;font-size:8px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;}
+.red{background:#FFEBEE;color:#D73A49;} .orange{background:#FFF3E0;color:#F98C4F;} .yellow{background:#FFF8E1;color:#E6A817;} .green{background:#E8F5E9;color:#2E7D32;}
+.deep-dive{background:#FFF8E1;border-left:3px solid #F98C4F;padding:14px 16px;border-radius:0 6px 6px 0;margin-bottom:4px;}
+.deep-dive p{font-size:12.5px;color:#2D3139;line-height:1.7;margin-bottom:8px;}
+.page-divider{margin:28px 0;border:none;border-top:2px dashed #E5E8EC;}
+.page-label{text-align:center;font-family:'Courier New',monospace;font-size:9px;color:#8B949E;letter-spacing:0.14em;text-transform:uppercase;margin:12px 0 20px;}
+.sector-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.sector-col-ow{background:#F1FAF3;border:1px solid #C8E6C9;border-radius:8px;overflow:hidden;}
+.sector-col-uw{background:#FFF5F5;border:1px solid #FFCDD2;border-radius:8px;overflow:hidden;}
+.sector-col-header{padding:8px 12px;font-family:'Courier New',monospace;font-size:8px;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;}
+.sector-col-ow .sector-col-header{background:#E8F5E9;color:#2E7D32;}
+.sector-col-uw .sector-col-header{background:#FFEBEE;color:#C62828;}
+.sector-item{padding:7px 12px;border-bottom:1px solid rgba(0,0,0,0.05);}
+.sector-item:last-child{border-bottom:none;}
+.sector-name{font-size:11.5px;font-weight:600;margin-bottom:1px;}
+.sector-col-ow .sector-name{color:#1B5E20;} .sector-col-uw .sector-name{color:#B71C1C;}
+.sector-rationale{font-size:10px;color:#586068;line-height:1.4;}
+.alloc-pct{font-family:'Courier New',monospace;font-size:14px;font-weight:700;color:#388BFD;}
+.verdict-box{background:#FFF8E1;border:2px solid #F98C4F;border-radius:8px;padding:16px 18px;}
+.verdict-box p{font-size:13px;color:#2D3139;line-height:1.75;}
+.footer{background:#0D1117;padding:20px 28px;text-align:center;}
+.footer-logo{font-size:13px;font-weight:800;color:#8B949E;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px;}
+.footer-logo span{color:#388BFD;}
+.footer-links{margin-bottom:10px;}
+.footer-links a{font-family:'Courier New',monospace;font-size:10px;color:#586068;margin:0 8px;}
+.footer-disclaimer{font-family:'Courier New',monospace;font-size:9px;color:#3D4450;line-height:1.6;max-width:480px;margin:0 auto;}
+.spacer{height:20px;}
+.data-quality-box{background:#14181d;border-left:4px solid #F98C4F;padding:14px 16px;border-radius:0 6px 6px 0;margin:16px 0;font-family:'Courier New',monospace;font-size:11px;color:#F98C4F;line-height:1.7;}
+.rebalance-box{background:#14181d;border-left:4px solid #8B96A3;padding:16px 18px;border-radius:0 6px 6px 0;margin:20px 0;}
+.rebalance-box .rb-title{font-family:'Courier New',monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#8B96A3;margin-bottom:10px;font-weight:700;}
+.rebalance-box .rb-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #21262D;font-size:12px;color:#C9D1D9;}
+.rebalance-box .rb-row:last-child{border-bottom:none;}
+.rebalance-box .rb-label{font-family:'Courier New',monospace;font-size:10px;color:#8B949E;letter-spacing:0.06em;text-transform:uppercase;}
+.rebalance-box .rb-value{font-family:'Courier New',monospace;font-size:11px;color:#E8ECF0;font-weight:600;}
+.gauge-b-box{background:#161B22;border-left:4px solid #388BFD;padding:14px 16px;border-radius:0 6px 6px 0;margin:16px 0;}
+.gauge-b-box p{font-size:12.5px;color:#C9D1D9;line-height:1.7;margin-bottom:6px;}
+.gauge-b-box p:last-child{margin-bottom:0;}
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+<div class="header">
+<div class="header-top">
+<div class="logo">US<span>MRM</span></div>
+<div class="header-meta">MRM WEEKLY AUDIT<br>12 December 2026 · ISSUE #40</div>
+</div>
+<div class="header-subject">
+<div class="tag">Subject: Regime Diagnosis &amp; Tactical Execution</div>
+<h1>US Macro-Resilience Matrix<br>Weekly Institutional Memo</h1>
+</div>
+</div>
+
+<div class="score-band">
+<div class="score-circle">
+<div class="score-num" data-mrm-score="7.0">7.0</div>
+</div>
+<div class="score-info">
+<div class="regime">● TURBULENCE REGIME</div>
+<div class="score-label">Global Resilience Score</div>
+<div class="score-sub">Updated: 12 December 2026 · FRED API Live · 5/5 Pillars Active · WoW: — 0.0</div>
+</div>
+</div>
+
+<div class="content">
+
+<!-- EXECUTIVE SUMMARY -->
+<div class="section-label">Executive Summary</div>
+<div class="summary">
+<p>The Global Resilience Score holds at 7.0/10 this week, unchanged across every pillar. The composite remains deep inside the Turbulence band, with all five pillars active and two of them — Liquidity and Premium — pegged at or near their ceiling. This is emphatically a fragility reading, not a regime call: the score captures how much stored risk exists on a 6–18 month horizon. It does not tell us that anything is breaking now, and in a genuine downturn several of its components would mechanically improve, pulling the composite lower rather than higher.</p>
+<p>The operative regime is set by Gauge B, the concurrent-stress overlay. Both of its triggers remain well below their firing thresholds. With Gauge B OFF, the portfolio holds its Turbulence-regime allocation without further intervention. No rebalance was triggered this week.</p>
+<p>The disparity between a 7.0 fragility score and a silent stress gauge is the system working as designed: valuations are stretched and credit spreads are thin, but the labour market and bank balance sheets are not deteriorating at a pace that would warrant defensive repositioning today. The risk budget is calibrated accordingly — meaningful equity exposure, but with a large cash and sovereign-duration buffer relative to a pure risk-on posture.</p>
+</div>
+
+<div class="spacer"></div>
+
+<!-- PILLARS TABLE -->
+<div class="section-label">Gauge A — Pillar Breakdown</div>
+<table>
+<thead>
+<tr>
+<th>Pillar</th>
+<th>Raw Value</th>
+<th>Score (0–10)</th>
+<th>WoW</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cycle</td>
+<td>+0.14%</td>
+<td>5.5</td>
+<td>— 0.0</td>
+<td><span class="pill yellow">Caution</span></td>
+</tr>
+<tr>
+<td>Liquidity</td>
+<td>334.5%</td>
+<td>9.5</td>
+<td>— 0.0</td>
+<td><span class="pill red">Critical</span></td>
+</tr>
+<tr>
+<td>Premium (ERP)</td>
+<td>-0.75%</td>
+<td>10.0</td>
+<td>— 0.0</td>
+<td><span class="pill red">Critical</span></td>
+</tr>
+<tr>
+<td>Solvency</td>
+<td>1.4%</td>
+<td>2.5</td>
+<td>— 0.0</td>
+<td><span class="pill green">Stable</span></td>
+</tr>
+<tr>
+<td>Debt</td>
+<td>11.1%</td>
+<td>5.5</td>
+<td>— 0.0</td>
+<td><span class="pill yellow">Caution</span></td>
+</tr>
+<tr>
+<td style="font-weight:700;">Composite</td>
+<td style="font-weight:700;">—</td>
+<td style="font-weight:700;">7.0</td>
+<td style="font-weight:700;">— 0.0</td>
+<td><span class="pill orange">Turbulence</span></td>
+</tr>
+</tbody>
+</table>
+
+<div class="spacer"></div>
+
+<!-- SENTINEL DASHBOARD -->
+<div class="section-label">Sentinel Indicators</div>
+<table>
+<thead>
+<tr>
+<th>Sentinel</th>
+<th>Current</th>
+<th>Threshold</th>
+<th>WoW</th>
+<th>Alert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initial Jobless Claims</td>
+<td>193K</td>
+<td>275K</td>
+<td>— 0.0</td>
+<td><span class="pill green">No</span></td>
+</tr>
+<tr>
+<td>Equity Risk Premium</td>
+<td>-0.75%</td>
+<td>0.80%</td>
+<td>— 0.0</td>
+<td><span class="pill red">Yes</span></td>
+</tr>
+<tr>
+<td>Unemployment Rate</td>
+<td>4.0%</td>
+<td>5.2%</td>
+<td>— 0.0</td>
+<td><span class="pill green">No</span></td>
+</tr>
+</tbody>
+</table>
+
+<div class="spacer"></div>
+
+<!-- DEEP DIVE -->
+<div class="section-label">Deep Dive — Premium Pillar (Equity Risk Premium)</div>
+<div class="deep-dive">
+<p><strong>No WoW movement was recorded across any pillar this week.</strong> All five pillars printed flat. In the absence of a weekly mover, the deep dive defaults to the pillar commanding the most attention: the Equity Risk Premium, which remains the highest-scoring component at a perfect 10.0/10 and the only sentinel in active alert.</p>
+<p>The ERP sits at −0.75%, meaning the earnings yield on broad US equities is below the risk-free rate by three-quarters of a percentage point. By any historical standard this is an extreme reading. Investors are paying a premium for equity exposure relative to what Treasuries offer, a configuration that has historically preceded periods of compressed forward returns rather than imminent drawdowns. The pillar scores fragility, not timing.</p>
+<p>Critically, the earnings reference behind this pillar dates to 2026-08-31 and has not been refreshed. The earnings yield is marked to the latest index close, but the numerator is over three months stale. This means the pillar could be overstating or understating the true premium depending on how reported earnings have evolved since late summer. Until the reference updates, treat the 10.0 score as directionally valid but potentially imprecise.</p>
+<p>A negative risk premium does not by itself trigger defensive action. That role belongs to Gauge B. What it does is confirm that the margin of safety embedded in equity valuations is essentially zero — any macro deterioration would be absorbed entirely by price, with no valuation cushion to soften the blow. This is why the Turbulence regime maintains a 14.5% cash allocation and meaningful duration exposure alongside a still-substantial equity weight.</p>
+</div>
+
+</div>
+
+<hr class="page-divider">
+<div class="page-label">— Tactical Execution —</div>
+
+<div class="content" style="padding-top:0;">
+
+<!-- EARLY WARNING SYSTEM TABLE -->
+<div class="section-label">Early Warning System — Gauge A Summary</div>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Signal</th>
+<th>WoW</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yield Curve (10Y–2Y)</td>
+<td>+0.14%</td>
+<td>— 0.0</td>
+<td>Marginally positive; no inversion. Neutral signal.</td>
+</tr>
+<tr>
+<td>Private Credit / GDP</td>
+<td>334.5%</td>
+<td>— 0.0</td>
+<td>Elevated leverage; structural fragility indicator.</td>
+</tr>
+<tr>
+<td>Equity Risk Premium</td>
+<td>-0.75%</td>
+<td>— 0.0</td>
+<td>Negative premium; no valuation cushion.</td>
+</tr>
+<tr>
+<td>Bank Delinquency Rate</td>
+<td>1.4%</td>
+<td>— 0.0</td>
+<td>Low delinquencies; credit quality intact.</td>
+</tr>
+<tr>
+<td>Debt Service Ratio</td>
+<td>11.1%</td>
+<td>— 0.0</td>
+<td>Moderate burden; warrants monitoring.</td>
+</tr>
+</tbody>
+</table>
+
+<div class="spacer"></div>
+
+<!-- SECTOR MATRIX -->
+<div class="section-label">Sector &amp; Factor Tilt Matrix</div>
+<div class="sector-grid">
+<div class="sector-col-ow">
+<div class="sector-col-header">Overweight Considerations</div>
+<div class="sector-item">
+<div class="sector-name">Sovereign Duration</div>
+<div class="sector-rationale">Negative ERP favours rate exposure over equity beta. Duration acts as portfolio insurance if risk assets reprice.</div>
+</div>
+<div class="sector-item">
+<div class="sector-name">Cash &amp; Short-Duration</div>
+<div class="sector-rationale">Risk-free rate exceeds equity earnings yield. Optionality value is high with fragility elevated.</div>
+</div>
+<div class="sector-item">
+<div class="sector-name">Quality Factor</div>
+<div class="sector-rationale">Late-cycle conditions and thin margins of safety favour balance-sheet strength over speculative growth.</div>
+</div>
+<div class="sector-item">
+<div class="sector-name">Defensive Sectors</div>
+<div class="sector-rationale">Healthcare, utilities, and consumer staples offer lower beta exposure within the equity sleeve.</div>
+</div>
+</div>
+<div class="sector-col-uw">
+<div class="sector-col-header">Underweight Considerations</div>
+<div class="sector-item">
+<div class="sector-name">High-Beta Cyclicals</div>
+<div class="sector-rationale">No valuation cushion in equities; cyclical exposure amplifies drawdown risk if macro weakens.</div>
+</div>
+<div class="sector-item">
+<div class="sector-name">Sub-Investment-Grade Credit</div>
+<div class="sector-rationale">Tight spreads with elevated private-sector leverage; asymmetric downside if credit cycle turns.</div>
+</div>
+<div class="sector-item">
+<div class="sector-name">Leveraged Strategies</div>
+<div class="sector-rationale">Debt-service burden at 11.1% and 334.5% credit-to-GDP penalise strategies dependent on cheap funding.</div>
+</div>
+<div class="sector-item">
+<div class="sector-name">Small-Cap Growth</div>
+<div class="sector-rationale">Highest sensitivity to both credit conditions and risk-premium compression; fragility score argues against tilt.</div>
+</div>
+</div>
+</div>
+
+<div class="spacer"></div>
+
+<!-- DATA QUALITY BOX -->
+<div class="data-quality-box">
+! DATA QUALITY: the earnings reference behind the Premium pillar is still the one from 2026-08-31 and has not been refreshed since. The earnings yield in this edition is that reference marked to the latest index close, so the Premium pillar may be stale.
+</div>
+
+<div class="spacer"></div>
+
+<!-- ALLOCATION TABLE -->
+<div class="section-label">Regime Allocation — Effective Portfolio</div>
+<table>
+<thead>
+<tr>
+<th>Asset Class</th>
+<th>Regime Target</th>
+<th>WoW</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>US Equities</td>
+<td><span class="alloc-pct">41.5%</span></td>
+<td>— 0.0</td>
+</tr>
+<tr>
+<td>US Treasuries</td>
+<td><span class="alloc-pct">19.7%</span></td>
+<td>— 0.0</td>
+</tr>
+<tr>
+<td>IG Credit</td>
+<td><span class="alloc-pct">15.5%</span></td>
+<td>— 0.0</td>
+</tr>
+<tr>
+<td>Commodities</td>
+<td><span class="alloc-pct">6.2%</span></td>
+<td>— 0.0</td>
+</tr>
+<tr>
+<td>Cash</td>
+<td><span class="alloc-pct">14.5%</span></td>
+<td>— 0.0</td>
+</tr>
+<tr>
+<td>Alternatives</td>
+<td><span class="alloc-pct">2.6%</span></td>
+<td>— 0.0</td>
+</tr>
+<tr style="background:#1A1D20;">
+<td style="color:#E8ECF0;font-weight:700;border-bottom:none;">Total</td>
+<td style="border-bottom:none;"><span class="alloc-pct">100.0%</span></td>
+<td style="color:#586068;border-bottom:none;">—</td>
+</tr>
+</tbody>
+</table>
+<p style="font-size:11px;color:#586068;line-height:1.6;margin-top:6px;">This table reports the allocation the engine has already executed. It is not an instruction. The weights are determined by the operative regime in the rules engine. The macro allocation on record — the vector that resumes when Gauge B stands down — is identical to the effective allocation shown above: US Equities 41.5%, US Treasuries 19.7%, IG Credit 15.5%, Commodities 6.2%, Cash 14.5%, Alternatives 2.6%.</p>
+
+<div class="spacer"></div>
+
+<!-- GAUGE B SECTION -->
+<div class="section-label">Gauge B — Concurrent Stress Assessment</div>
+<div class="gauge-b-box">
+<p><strong>State: OFF.</strong> Neither concurrent-stress trigger is active. The Sahm rule real-time vintage reads −0.03 against a firing threshold of ≥ 0.50 (as of 2026-11-01). The bank-delinquency four-quarter change stands at −0.06 percentage points against a firing threshold of ≥ 0.81 pp (as of 2026-07-01). Both readings are comfortably below their respective thresholds.</p>
+<p>With Gauge B silent, the portfolio remains in its Turbulence-regime allocation. The high Gauge A score (7.0) coexisting with Gauge B OFF is not a contradiction — it is the system working as designed: fragility is elevated on a forward-looking basis, but no concurrent deterioration in labour markets or bank credit quality has materialised to warrant a regime shift to Critical.</p>
+</div>
+
+<div class="spacer"></div>
+
+<!-- CIO VERDICT -->
+<div class="section-label">CIO Verdict</div>
+<div class="verdict-box">
+<p><strong>Fragility is priced in; stress is not present.</strong> That is the week's entire message. The composite sits at 7.0 — a level the backtest has never seen exceeded even during 2008 — driven almost entirely by the Liquidity and Premium pillars. The equity risk premium is negative, meaning every dollar in broad equities accepts a return below the risk-free rate on a trailing-earnings basis. Private-sector credit relative to output is at cycle highs. These are structural vulnerabilities, not imminent triggers.</p>
+<p>Gauge B, which actually decides whether we act, sees nothing. Claims are benign, unemployment is low, and bank delinquencies are contracting. Until one of those signals reverses, the portfolio holds its current posture: a 41.5% equity weight that participates in continued strength, buffered by a combined 34.2% in sovereign duration and cash that would cushion a repricing event.</p>
+<p>The honest editorial observation: at a negative ERP, the opportunity cost of the 14.5% cash position is effectively negative — cash outearns equities on a risk-adjusted basis before any drawdown occurs. The Turbulence allocation, which maintains substantial equity exposure alongside that cash, is a compromise between participating in a market that has defied valuation gravity and acknowledging that the terminal cost of doing so rises with every week the premium stays negative. I would personally be comfortable with 3–5 points less in equities and correspondingly more in short-duration sovereigns, but the rules engine does not share my discomfort, and the rules engine is what governs execution.</p>
+</div>
+
+<div class="spacer"></div>
+
+<!-- PORTFOLIO REBALANCE STATUS -->
+<div class="rebalance-box">
+<div class="rb-title">● Portfolio Rebalance Status</div>
+<div class="rb-row">
+<span class="rb-label">Operative Regime</span>
+<span class="rb-value">Turbulence</span>
+</div>
+<div class="rb-row">
+<span class="rb-label">Rebalance Outcome</span>
+<span class="rb-value">HOLD — No trigger this week. Positions held; no transactions.</span>
+</div>
+<div class="rb-row">
+<span class="rb-label">Executed</span>
+<span class="rb-value">No transactions</span>
+</div>
+<div class="rb-row">
+<span class="rb-label">Active Instruments</span>
+<span class="rb-value">SPY · IEF · LQD · PDBC · BIL · VNQ</span>
+</div>
+<div class="rb-row">
+<span class="rb-label">Effective Allocation</span>
+<span class="rb-value">US Eq 41.5% · UST 19.7% · IG 15.5% · Cmdty 6.2% · Cash 14.5% · Alt 2.6%</span>
+</div>
+<div class="rb-row">
+<span class="rb-label">Next Semi-Annual Rebalance</span>
+<span class="rb-value">29 January 2027</span>
+</div>
+<div class="rb-row">
+<span class="rb-label">Portfolio Value</span>
+<span class="rb-value">$10,067.27</span>
+</div>
+<div class="rb-row">
+<span class="rb-label">P&amp;L</span>
+<span class="rb-value">+0.67%</span>
+</div>
+<div class="rb-row">
+<span class="rb-label">Alpha vs Broad US Equities</span>
+<span class="rb-value" style="color:#D73A49;">−5.87%</span>
+</div>
+</div>
+
+</div>
+
+<div class="footer">
+<div class="footer-logo">US<span>MRM</span> Intelligence Hub</div>
+<div class="footer-links">
+<a href="https://usmrm.net">Live Terminal</a>
+<a href="https://usmrm.net">Newsletter</a>
+<a href="https://usmrm.net">BDCs</a>
+<a href="mailto:usmrm@proton.me">Contact</a>
+</div>
+<div class="footer-disclaimer">This newsletter is produced for educational and personal analysis purposes only. It does not constitute financial advice.<br>All data sourced from FRED API · © 2026 US MRM Intelligence Hub · usmrm.net</div>
+</div>
+
+</div>
+</body>
+</html>
