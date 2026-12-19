@@ -125,6 +125,15 @@
         "4caeaa0612fb743e"
       ],
       "complete": true
+    },
+    {
+      "issue": 41,
+      "recipients": 1,
+      "sentAt": "2026-12-19T01:21:08Z",
+      "served": [
+        "4caeaa0612fb743e"
+      ],
+      "complete": true
     }
   ]
 }
