@@ -1,11 +1,11 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-19T20:39:51Z",
-    "generatedAt": "2026-12-19T20:39:51Z",
+    "lastUpdated": "2026-12-20T20:50:49Z",
+    "generatedAt": "2026-12-20T20:50:49Z",
     "source": "FRED API (Live)",
     "version": "3.1.0",
     "freshness": {
-      "generatedAt": "2026-12-19T20:39:51Z",
+      "generatedAt": "2026-12-20T20:50:49Z",
       "warnAfterHours": 30,
       "refuseAfterHours": 48,
       "degraded": false,
@@ -625,7 +625,7 @@
         "decides": "regime",
         "threshold": 0.5,
         "fired": false,
-        "ageDays": 48,
+        "ageDays": 49,
         "stale": false,
         "ndReason": null,
         "maxAgeDays": 120,
@@ -638,7 +638,7 @@
         "decides": "regime",
         "threshold": 0.81,
         "fired": false,
-        "ageDays": 171,
+        "ageDays": 172,
         "stale": false,
         "ndReason": null,
         "maxAgeDays": 330,
@@ -657,7 +657,7 @@
         "note": "3-month change in the 10Y, in basis points. Decides Flight-to-Quality against Stress-without-relief WITHIN Critical; it does not decide Critical itself."
       }
     },
-    "computedAt": "2026-12-19T20:39:51Z"
+    "computedAt": "2026-12-20T20:50:48Z"
   },
   "pillars": [
     {
@@ -734,7 +734,7 @@
         "basis": "earnings held from the reference date, price marked to the latest close",
         "indexRefDate": "2026-08-31",
         "earningsPerIndexUnit": 295.15,
-        "ageDays": 110,
+        "ageDays": 111,
         "stale": true
       },
       "trend": "compressed",
@@ -752,7 +752,7 @@
       "distanceToNextBand": null,
       "delta": "+0.00%",
       "deltaDirection": "flat",
-      "description": "ERP = E/P (4.1%) minus the 10Y yield (4.99%). Earnings are held from the 2026-08-31 reference (3.84% E/P) and marked to the latest S&P 500 close, so the pillar moves with both the market and the 10Y. Aggregate earnings are updated by hand each quarter \u2014 this reference is 110 days old and due for an update.",
+      "description": "ERP = E/P (4.1%) minus the 10Y yield (4.99%). Earnings are held from the 2026-08-31 reference (3.84% E/P) and marked to the latest S&P 500 close, so the pillar moves with both the market and the 10Y. Aggregate earnings are updated by hand each quarter \u2014 this reference is 111 days old and due for an update.",
       "status": "critical"
     },
     {
