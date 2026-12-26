@@ -1,11 +1,11 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-19T01:17:01Z",
-    "generatedAt": "2026-12-19T01:17:01Z",
+    "lastUpdated": "2026-12-26T02:20:21Z",
+    "generatedAt": "2026-12-26T02:20:21Z",
     "source": "FRED API (Live)",
     "version": "3.1.0",
     "freshness": {
-      "generatedAt": "2026-12-19T01:17:01Z",
+      "generatedAt": "2026-12-26T02:20:21Z",
       "warnAfterHours": 30,
       "refuseAfterHours": 48,
       "degraded": false,
@@ -15,19 +15,19 @@
       "gaugeActive": false
     },
     "fredSeriesDates": {
-      "T10Y2Y": "2026-12-18",
-      "M2SL": "2026-10-01",
+      "T10Y2Y": "2026-12-24",
+      "M2SL": "2026-11-01",
       "NCBEILQ027S_FBCELLQ027S_GDP": "2026-07-01",
-      "DGS10": "2026-12-17",
+      "DGS10": "2026-12-22",
       "DRALACBN": "2026-07-01",
       "TDSP": "2026-07-01",
-      "ICSA": "2026-12-12",
+      "ICSA": "2026-12-19",
       "UNRATE": "2026-11-01",
-      "SP500": "2026-12-17"
+      "SP500": "2026-12-23"
     },
     "fredSeriesStale": {},
     "gaugeNote": "Gauge A (globalResilienceScore) is a LEADING fragility measure on a 6-18 month horizon: in a downturn three of its five pillars mechanically improve, so the composite cannot signal concurrent stress. Concurrent stress detection lives in stressGauge, which is not averaged into Gauge A.",
-    "deltaBasis": "vs. 2026-12-12",
+    "deltaBasis": "vs. 2026-12-19",
     "liquidityNote": "Liquidity pillar redefined from discontinued Wilshire 5000 proxy to Buffett Indicator (Total Corp. Equities / GDP), percentile-scored against full history. See fetch_data.py comments."
   },
   "rules": {
@@ -625,7 +625,7 @@
         "decides": "regime",
         "threshold": 0.5,
         "fired": false,
-        "ageDays": 48,
+        "ageDays": 55,
         "stale": false,
         "ndReason": null,
         "maxAgeDays": 120,
@@ -638,7 +638,7 @@
         "decides": "regime",
         "threshold": 0.81,
         "fired": false,
-        "ageDays": 171,
+        "ageDays": 178,
         "stale": false,
         "ndReason": null,
         "maxAgeDays": 330,
@@ -646,9 +646,9 @@
       },
       "tenY3m": {
         "series": "DGS10",
-        "value": 19.0,
-        "asOf": "2026-12-17",
-        "windowStart": "2026-09-08",
+        "value": 6.0,
+        "asOf": "2026-12-22",
+        "windowStart": "2026-09-11",
         "decides": "subregime",
         "threshold": -10.0,
         "fired": false,
@@ -657,7 +657,7 @@
         "note": "3-month change in the 10Y, in basis points. Decides Flight-to-Quality against Stress-without-relief WITHIN Critical; it does not decide Critical itself."
       }
     },
-    "computedAt": "2026-12-19T01:17:00Z"
+    "computedAt": "2026-12-26T02:20:21Z"
   },
   "pillars": [
     {
@@ -667,9 +667,9 @@
       "metric": "10Y\u20132Y Yield Curve",
       "fredSeries": "T10Y2Y",
       "score": 5.5,
-      "value": "+0.17%",
+      "value": "+0.19%",
       "trend": "steepening",
-      "metricValue": 0.17,
+      "metricValue": 0.19,
       "band": {
         "lo": 0.0,
         "hi": 0.5,
@@ -678,10 +678,10 @@
         "context": "2007\u201308, 2024\u201325",
         "reading": "Post-inversion steepening \u2014 historically the phase immediately preceding recession onset, not an all-clear."
       },
-      "scoredValue": 0.17,
+      "scoredValue": 0.19,
       "nextBandEdge": 0.0,
-      "distanceToNextBand": 0.17,
-      "delta": "+0.03%",
+      "distanceToNextBand": 0.19,
+      "delta": "+0.02%",
       "deltaDirection": "flat",
       "description": "Yield curve spread between 10Y and 2Y Treasuries. Normalizing from inversion historically precedes credit stress by 6\u201318 months.",
       "status": "caution"
@@ -693,9 +693,9 @@
       "metric": "Buffett Indicator (Total Equities / GDP)",
       "fredSeries": "NCBEILQ027S + FBCELLQ027S + GDP",
       "score": 9.5,
-      "value": "334.5%",
+      "value": "334.4%",
       "trend": "elevated",
-      "metricValue": 334.5,
+      "metricValue": 334.4,
       "band": {
         "lo": 95,
         "hi": null,
@@ -707,11 +707,11 @@
       "scoredValue": 99.7,
       "nextBandEdge": null,
       "distanceToNextBand": null,
-      "delta": "+0.0 pp",
+      "delta": "-0.1 pp",
       "deltaDirection": "flat",
-      "m2YoyGrowthPct": 5.89,
+      "m2YoyGrowthPct": 6.16,
       "percentileRank": 99.7,
-      "description": "Buffett Indicator (Total US Corporate Equities / GDP) at 334.5% \u2014 99.7th percentile vs. its own history since 1947-10-01 (304 quarters). Total corporate equities $110.6T vs. GDP $33.1T (quarter ending 2026-07-01). M2 YoY growth: +5.9%. Updates quarterly with each Fed Z.1 / BEA GDP release, not weekly \u2014 a change from the prior (non-functional) daily Wilshire proxy.",
+      "description": "Buffett Indicator (Total US Corporate Equities / GDP) at 334.4% \u2014 99.7th percentile vs. its own history since 1947-10-01 (304 quarters). Total corporate equities $110.6T vs. GDP $33.1T (quarter ending 2026-07-01). M2 YoY growth: +6.2%. Updates quarterly with each Fed Z.1 / BEA GDP release, not weekly \u2014 a change from the prior (non-functional) daily Wilshire proxy.",
       "status": "critical"
     },
     {
@@ -721,24 +721,24 @@
       "metric": "Equity Risk Premium",
       "fredSeries": "DGS10",
       "score": 10.0,
-      "value": "-0.89%",
+      "value": "-1.02%",
       "epEstimated": true,
-      "epValue": 4.1,
+      "epValue": 4.0,
       "epAsOf": "2026-08-31",
       "epAnchor": {
         "refYieldPct": 3.84,
         "refDate": "2026-08-31",
         "indexRef": 7686.14,
-        "indexNow": 7196.6,
-        "indexNowDate": "2026-12-17",
+        "indexNow": 7378.44,
+        "indexNowDate": "2026-12-23",
         "basis": "earnings held from the reference date, price marked to the latest close",
         "indexRefDate": "2026-08-31",
         "earningsPerIndexUnit": 295.15,
-        "ageDays": 110,
+        "ageDays": 117,
         "stale": true
       },
       "trend": "compressed",
-      "metricValue": -0.89,
+      "metricValue": -1.02,
       "band": {
         "lo": null,
         "hi": 0.0,
@@ -747,12 +747,12 @@
         "context": "Equities yield less than the 10-year Treasury",
         "reading": "No compensation whatsoever for holding equity risk. The bond is the higher-yielding asset."
       },
-      "scoredValue": -0.89,
+      "scoredValue": -1.02,
       "nextBandEdge": null,
       "distanceToNextBand": null,
-      "delta": "-0.14%",
+      "delta": "-0.13%",
       "deltaDirection": "flat",
-      "description": "ERP = E/P (4.1%) minus the 10Y yield (4.99%). Earnings are held from the 2026-08-31 reference (3.84% E/P) and marked to the latest S&P 500 close, so the pillar moves with both the market and the 10Y. Aggregate earnings are updated by hand each quarter \u2014 this reference is 110 days old and due for an update.",
+      "description": "ERP = E/P (4.0%) minus the 10Y yield (5.02%). Earnings are held from the 2026-08-31 reference (3.84% E/P) and marked to the latest S&P 500 close, so the pillar moves with both the market and the 10Y. Aggregate earnings are updated by hand each quarter \u2014 this reference is 117 days old and due for an update.",
       "status": "critical"
     },
     {
@@ -802,7 +802,7 @@
       "scoredValue": 11.06767,
       "nextBandEdge": 11.5,
       "distanceToNextBand": 0.4323,
-      "delta": "-0.0 pp",
+      "delta": "+0.0 pp",
       "deltaDirection": "flat",
       "description": "Household debt service ratio at 11.1%. Consumer balance sheet strain increasing.",
       "status": "caution"
@@ -819,8 +819,8 @@
       "threshold": 275000,
       "thresholdDisplay": "275K",
       "status": "normal",
-      "trend": "falling",
-      "delta": "-14K",
+      "trend": "stable",
+      "delta": "+0K",
       "alert": false,
       "description": "Weekly initial jobless claims at 181K. Red alert triggers above 275,000."
     },
@@ -828,16 +828,16 @@
       "id": "erp",
       "name": "Equity Risk Premium",
       "fredSeries": "DGS10",
-      "value": -0.89,
+      "value": -1.02,
       "unit": "%",
-      "displayValue": "-0.89%",
+      "displayValue": "-1.02%",
       "threshold": 0.8,
       "thresholdDisplay": "0.80%",
       "status": "alert",
       "trend": "falling",
-      "delta": "-0.14%",
+      "delta": "-0.13%",
       "alert": true,
-      "description": "ERP at -0.89%. Red alert triggers below 0.80%."
+      "description": "ERP at -1.02%. Red alert triggers below 0.80%."
     },
     {
       "id": "unemployment",
