@@ -143,6 +143,15 @@
         "4caeaa0612fb743e"
       ],
       "complete": true
+    },
+    {
+      "issue": 43,
+      "recipients": 1,
+      "sentAt": "2027-01-02T02:45:53Z",
+      "served": [
+        "4caeaa0612fb743e"
+      ],
+      "complete": true
     }
   ]
 }
