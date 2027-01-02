@@ -210,8 +210,8 @@ from data_freshness import (  # noqa: E402
 # ── A referencia manual do E/P. Actualizar uma vez por trimestre, quando saem os
 # resultados agregados: pos-se aqui o E/P observado e a data da observacao. Entre
 # actualizacoes, o preco do indice faz o resto.
-SP500_EARNINGS_YIELD = 3.84
-SP500_EARNINGS_YIELD_ASOF = "2026-08-31"
+SP500_EARNINGS_YIELD = 3.86
+SP500_EARNINGS_YIELD_ASOF = "2026-09-30"
 
 # Acima disto o data.json declara a referencia velha e a newsletter leva um aviso
 # de qualidade de dados.
